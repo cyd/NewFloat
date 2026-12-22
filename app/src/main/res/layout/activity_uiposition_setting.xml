@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:background="#e9e9e9" android:paddingLeft="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/button_style"/>
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="@dimen/setting_item_height" android:layout_marginTop="2dp" android:layout_marginBottom="2dp">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:id="@+id/style_can_chosen" android:paddingLeft="@dimen/list_item_padding" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/all_styles"/>
+            <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginLeft="8dp" android:layout_toLeftOf="@+id/view_divider_port" android:layout_toRightOf="@+id/style_can_chosen">
+                <ImageView android:id="@+id/iv_style0" android:layout_width="0dp" android:layout_height="match_parent" android:src="@drawable/float_icon_transparent" android:layout_weight="2"/>
+                <ImageView android:id="@+id/iv_style1" android:layout_width="0dp" android:layout_height="match_parent" android:src="@drawable/float_icon_transparent_1" android:layout_weight="2"/>
+                <ImageView android:id="@+id/iv_style2" android:layout_width="0dp" android:layout_height="match_parent" android:src="@drawable/float_icon_transparent_2" android:layout_weight="2"/>
+                <ImageView android:id="@+id/iv_style3" android:layout_width="0dp" android:layout_height="match_parent" android:src="@drawable/float_icon_transparent_3" android:layout_weight="2"/>
+            </LinearLayout>
+            <View android:id="@+id/view_divider_port" android:background="@color/divider_color" android:layout_width="2dp" android:layout_height="match_parent" android:layout_marginTop="2dp" android:layout_marginRight="8dp" android:layout_marginBottom="2dp" android:layout_toLeftOf="@+id/iv_current_style"/>
+            <ImageView android:id="@+id/iv_current_style" android:layout_width="35dp" android:layout_height="35dp" android:layout_marginRight="16dp" android:src="@drawable/float_icon_transparent_3" android:layout_alignParentRight="true"/>
+        </RelativeLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/ll_customize" android:background="@drawable/click_background" android:layout_width="match_parent" android:layout_height="@dimen/setting_item_height">
+            <TextView android:textColor="@color/default_text_color" android:ellipsize="end" android:gravity="center_vertical" android:paddingLeft="@dimen/list_item_padding" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/customize" android:maxLines="1" android:layout_weight="1"/>
+            <TextView android:textColor="@color/default_text_color" android:gravity="center" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/round_pic"/>
+            <androidx.appcompat.widget.AppCompatCheckBox android:id="@+id/cb_round_pic" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginRight="12dp"/>
+        </LinearLayout>
+        <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:background="#e9e9e9" android:paddingLeft="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/effect"/>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/setting_item_height" android:baselineAligned="false">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:paddingLeft="@dimen/list_item_padding" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/button_size"/>
+            <SeekBar android:layout_gravity="center_vertical" android:id="@+id/skbar_size" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:max="50" android:layout_weight="1"/>
+            <TextView android:textColor="@color/default_text_color" android:gravity="center" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/default_value"/>
+            <androidx.appcompat.widget.AppCompatCheckBox android:id="@+id/size_default" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginRight="12dp"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/setting_item_height" android:baselineAligned="false">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:paddingLeft="@dimen/list_item_padding" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/button_alpha"/>
+            <SeekBar android:layout_gravity="center_vertical" android:id="@+id/skbar_alpha" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:max="255" android:layout_weight="1"/>
+            <TextView android:textColor="@color/default_text_color" android:gravity="center" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/default_value"/>
+            <androidx.appcompat.widget.AppCompatCheckBox android:id="@+id/alpha_default" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginRight="12dp"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/setting_item_height" android:baselineAligned="false">
+            <LinearLayout android:orientation="horizontal" android:id="@+id/tip_idle_alpha" android:layout_width="wrap_content" android:layout_height="match_parent">
+                <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:paddingLeft="@dimen/list_item_padding" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/button_alpha_idle"/>
+                <ImageView android:layout_width="15dp" android:layout_height="match_parent" android:layout_marginLeft="5dp" android:src="@drawable/ic_tips"/>
+            </LinearLayout>
+            <SeekBar android:layout_gravity="center_vertical" android:id="@+id/skbar_alpha_idle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:max="255" android:layout_weight="1"/>
+            <Switch android:id="@+id/idle_alpha" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginRight="12dp"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/setting_item_height" android:baselineAligned="false">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:paddingLeft="@dimen/list_item_padding" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/haptic_feedback"/>
+            <SeekBar android:layout_gravity="center_vertical" android:id="@+id/skbar_vibrate" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:max="100" android:layout_weight="1"/>
+            <Switch android:id="@+id/haptic_feedback" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginRight="12dp"/>
+        </LinearLayout>
+        <ImageView android:id="@+id/iv_divider_longpress_vibrate" android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/ll_longpress_vibrate" android:layout_width="match_parent" android:layout_height="@dimen/setting_item_height" android:baselineAligned="false">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:paddingLeft="@dimen/list_item_padding" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/longpress_vibrate" android:layout_weight="1"/>
+            <Switch android:id="@+id/longpress_vibrate" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginRight="12dp"/>
+        </LinearLayout>
+        <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:background="#e9e9e9" android:paddingLeft="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/button_position"/>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/setting_item_height" android:baselineAligned="false">
+            <LinearLayout android:orientation="horizontal" android:id="@+id/tip_auto_hide" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <TextView android:textColor="@color/default_text_color" android:gravity="center" android:paddingLeft="@dimen/list_item_padding" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/landscape_hide"/>
+                <ImageView android:layout_width="15dp" android:layout_height="match_parent" android:layout_marginLeft="5dp" android:src="@drawable/ic_tips"/>
+            </LinearLayout>
+            <Switch android:id="@+id/auto_hide" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginRight="12dp"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/setting_item_height" android:baselineAligned="false">
+            <LinearLayout android:orientation="horizontal" android:id="@+id/tip_manual_hide" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <TextView android:textColor="@color/default_text_color" android:gravity="center" android:paddingLeft="@dimen/list_item_padding" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/manual_hide"/>
+                <ImageView android:layout_width="15dp" android:layout_height="match_parent" android:layout_marginLeft="5dp" android:src="@drawable/ic_tips"/>
+            </LinearLayout>
+            <Switch android:id="@+id/manual_hide" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginRight="12dp"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:id="@+id/ll_app_hide" android:background="@drawable/click_background" android:layout_width="match_parent" android:layout_height="@dimen/setting_item_height">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center" android:paddingLeft="@dimen/list_item_padding" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/app_hide" android:maxLines="1"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/setting_item_height" android:baselineAligned="false">
+            <LinearLayout android:orientation="horizontal" android:id="@+id/tip_anti_screen_burn" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <TextView android:textColor="@color/default_text_color" android:gravity="center" android:paddingLeft="@dimen/list_item_padding" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/anti_screen_burn"/>
+                <ImageView android:layout_width="15dp" android:layout_height="match_parent" android:layout_marginLeft="5dp" android:src="@drawable/ic_tips"/>
+            </LinearLayout>
+            <Switch android:id="@+id/anti_screen_burn" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginRight="12dp"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/setting_item_height" android:baselineAligned="false">
+            <LinearLayout android:orientation="horizontal" android:id="@+id/tip_temp_move" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <TextView android:textColor="@color/default_text_color" android:gravity="center" android:paddingLeft="@dimen/list_item_padding" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/temp_move"/>
+                <ImageView android:layout_width="15dp" android:layout_height="match_parent" android:layout_marginLeft="5dp" android:src="@drawable/ic_tips"/>
+            </LinearLayout>
+            <Switch android:id="@+id/temp_move" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginRight="12dp"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/setting_item_height" android:baselineAligned="false">
+            <LinearLayout android:orientation="horizontal" android:id="@+id/tip_cover_by_input" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <TextView android:textColor="@color/default_text_color" android:gravity="center" android:paddingLeft="@dimen/list_item_padding" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/input_hide"/>
+                <ImageView android:layout_width="15dp" android:layout_height="match_parent" android:layout_marginLeft="5dp" android:src="@drawable/ic_tips"/>
+            </LinearLayout>
+            <Switch android:id="@+id/cover_by_inputmethod" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginRight="12dp"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+    </LinearLayout>
+</ScrollView>

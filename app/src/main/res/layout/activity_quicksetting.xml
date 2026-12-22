@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="horizontal" android:id="@+id/ll_quick1" android:background="@drawable/click_background" android:paddingLeft="@dimen/list_item_padding" android:paddingRight="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="@dimen/action_pick_activity_item_height">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/qs_1" android:layout_weight="1"/>
+            <TextView android:textColor="#aaaaaa" android:ellipsize="end" android:gravity="center_vertical|right" android:id="@+id/tv_quick1" android:paddingRight="16dp" android:layout_width="0dp" android:layout_height="match_parent" android:maxLines="1" android:layout_weight="3"/>
+            <ImageView android:layout_gravity="center" android:id="@+id/iv_qs1" android:layout_width="35dp" android:layout_height="35dp"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:orientation="horizontal" android:id="@+id/ll_quick2" android:background="@drawable/click_background" android:paddingLeft="@dimen/list_item_padding" android:paddingRight="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="@dimen/action_pick_activity_item_height">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/qs_2" android:layout_weight="1"/>
+            <TextView android:textColor="#aaaaaa" android:ellipsize="end" android:gravity="center_vertical|right" android:id="@+id/tv_quick2" android:paddingRight="16dp" android:layout_width="0dp" android:layout_height="match_parent" android:maxLines="1" android:layout_weight="3"/>
+            <ImageView android:layout_gravity="center" android:id="@+id/iv_qs2" android:layout_width="35dp" android:layout_height="35dp"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:orientation="horizontal" android:id="@+id/ll_quick3" android:background="@drawable/click_background" android:paddingLeft="@dimen/list_item_padding" android:paddingRight="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="@dimen/action_pick_activity_item_height">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/qs_3" android:layout_weight="1"/>
+            <TextView android:textColor="#aaaaaa" android:ellipsize="end" android:gravity="center_vertical|right" android:id="@+id/tv_quick3" android:paddingRight="16dp" android:layout_width="0dp" android:layout_height="match_parent" android:maxLines="1" android:layout_weight="3"/>
+            <ImageView android:layout_gravity="center" android:id="@+id/iv_qs3" android:layout_width="35dp" android:layout_height="35dp"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:orientation="horizontal" android:id="@+id/ll_quick4" android:background="@drawable/click_background" android:paddingLeft="@dimen/list_item_padding" android:paddingRight="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="@dimen/action_pick_activity_item_height">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/qs_4" android:layout_weight="1"/>
+            <TextView android:textColor="#aaaaaa" android:ellipsize="end" android:gravity="center_vertical|right" android:id="@+id/tv_quick4" android:paddingRight="16dp" android:layout_width="0dp" android:layout_height="match_parent" android:maxLines="1" android:layout_weight="3"/>
+            <ImageView android:layout_gravity="center" android:id="@+id/iv_qs4" android:layout_width="35dp" android:layout_height="35dp"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:orientation="horizontal" android:id="@+id/ll_quick5" android:background="@drawable/click_background" android:paddingLeft="@dimen/list_item_padding" android:paddingRight="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="@dimen/action_pick_activity_item_height">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/qs_5" android:layout_weight="1"/>
+            <TextView android:textColor="#aaaaaa" android:ellipsize="end" android:gravity="center_vertical|right" android:id="@+id/tv_quick5" android:paddingRight="16dp" android:layout_width="0dp" android:layout_height="match_parent" android:maxLines="1" android:layout_weight="3"/>
+            <ImageView android:layout_gravity="center" android:id="@+id/iv_qs5" android:layout_width="35dp" android:layout_height="35dp"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:orientation="horizontal" android:id="@+id/ll_quick6" android:background="@drawable/click_background" android:paddingLeft="@dimen/list_item_padding" android:paddingRight="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="@dimen/action_pick_activity_item_height">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/qs_6" android:layout_weight="1"/>
+            <TextView android:textColor="#aaaaaa" android:ellipsize="end" android:gravity="center_vertical|right" android:id="@+id/tv_quick6" android:paddingRight="16dp" android:layout_width="0dp" android:layout_height="match_parent" android:maxLines="1" android:layout_weight="3"/>
+            <ImageView android:layout_gravity="center" android:id="@+id/iv_qs6" android:layout_width="35dp" android:layout_height="35dp"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:orientation="horizontal" android:id="@+id/ll_quick7" android:background="@drawable/click_background" android:paddingLeft="@dimen/list_item_padding" android:paddingRight="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="@dimen/action_pick_activity_item_height">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/qs_7" android:layout_weight="1"/>
+            <TextView android:textColor="#aaaaaa" android:ellipsize="end" android:gravity="center_vertical|right" android:id="@+id/tv_quick7" android:paddingRight="16dp" android:layout_width="0dp" android:layout_height="match_parent" android:maxLines="1" android:layout_weight="3"/>
+            <ImageView android:layout_gravity="center" android:id="@+id/iv_qs7" android:layout_width="35dp" android:layout_height="35dp"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:orientation="horizontal" android:id="@+id/ll_quick8" android:background="@drawable/click_background" android:paddingLeft="@dimen/list_item_padding" android:paddingRight="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="@dimen/action_pick_activity_item_height">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:id="@+id/textView" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/qs_8" android:layout_weight="1"/>
+            <TextView android:textColor="#aaaaaa" android:ellipsize="end" android:gravity="center_vertical|right" android:id="@+id/tv_quick8" android:paddingRight="16dp" android:layout_width="0dp" android:layout_height="match_parent" android:maxLines="1" android:layout_weight="3"/>
+            <ImageView android:layout_gravity="center" android:id="@+id/iv_qs8" android:layout_width="35dp" android:layout_height="35dp"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+    </LinearLayout>
+</ScrollView>

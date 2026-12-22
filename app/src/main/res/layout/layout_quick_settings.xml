@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@drawable/bkground" android:layout_width="210dp" android:layout_height="210dp">
+    <ImageView android:id="@+id/iv_qs8" android:layout_width="35dp" android:layout_height="35dp" android:layout_marginLeft="35dp" android:layout_marginTop="35dp" android:scaleType="fitXY" android:layout_alignParentLeft="true"/>
+    <ImageView android:id="@+id/iv_qs1" android:layout_width="35dp" android:layout_height="35dp" android:layout_marginTop="12.5dp" android:scaleType="fitXY" android:layout_centerHorizontal="true"/>
+    <ImageView android:id="@+id/iv_qs2" android:layout_width="35dp" android:layout_height="35dp" android:layout_marginTop="35dp" android:layout_marginRight="35dp" android:scaleType="fitXY" android:layout_alignParentRight="true"/>
+    <ImageView android:id="@+id/iv_qs7" android:layout_width="35dp" android:layout_height="35dp" android:layout_marginLeft="12.5dp" android:scaleType="fitXY" android:layout_alignParentLeft="true" android:layout_centerVertical="true"/>
+    <ImageView android:id="@+id/iv_qs3" android:layout_width="35dp" android:layout_height="35dp" android:layout_marginRight="12.5dp" android:scaleType="fitXY" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+    <ImageView android:id="@+id/iv_qs6" android:layout_width="35dp" android:layout_height="35dp" android:layout_marginLeft="35dp" android:layout_marginBottom="35dp" android:scaleType="fitXY" android:layout_alignParentLeft="true" android:layout_alignParentBottom="true"/>
+    <ImageView android:id="@+id/iv_qs5" android:layout_width="35dp" android:layout_height="35dp" android:layout_marginBottom="12.5dp" android:scaleType="fitXY" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true"/>
+    <ImageView android:id="@+id/iv_qs4" android:layout_width="35dp" android:layout_height="35dp" android:layout_marginRight="35dp" android:layout_marginBottom="35dp" android:scaleType="fitXY" android:layout_alignParentRight="true" android:layout_alignParentBottom="true"/>
+</RelativeLayout>

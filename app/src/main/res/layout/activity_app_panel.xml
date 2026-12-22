@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:id="@+id/ll_app1" android:background="@drawable/click_background" android:paddingLeft="@dimen/list_item_padding" android:paddingRight="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="@dimen/action_pick_activity_item_height">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/app_1" android:layout_weight="1"/>
+            <TextView android:textColor="#aaaaaa" android:ellipsize="end" android:gravity="center_vertical|right" android:id="@+id/tv_app1" android:paddingRight="16dp" android:layout_width="0dp" android:layout_height="match_parent" android:maxLines="1" android:layout_weight="3"/>
+            <ImageView android:layout_gravity="center" android:id="@+id/iv_app1" android:layout_width="35dp" android:layout_height="35dp"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:id="@+id/ll_app2" android:background="@drawable/click_background" android:paddingLeft="@dimen/list_item_padding" android:paddingRight="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="@dimen/action_pick_activity_item_height">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/app_2" android:layout_weight="1"/>
+            <TextView android:textColor="#aaaaaa" android:ellipsize="end" android:gravity="center_vertical|right" android:id="@+id/tv_app2" android:paddingRight="16dp" android:layout_width="0dp" android:layout_height="match_parent" android:maxLines="1" android:layout_weight="3"/>
+            <ImageView android:layout_gravity="center" android:id="@+id/iv_app2" android:layout_width="35dp" android:layout_height="35dp"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:id="@+id/ll_app3" android:background="@drawable/click_background" android:paddingLeft="@dimen/list_item_padding" android:paddingRight="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="@dimen/action_pick_activity_item_height">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/app_3" android:layout_weight="1"/>
+            <TextView android:textColor="#aaaaaa" android:ellipsize="end" android:gravity="center_vertical|right" android:id="@+id/tv_app3" android:paddingRight="16dp" android:layout_width="0dp" android:layout_height="match_parent" android:maxLines="1" android:layout_weight="3"/>
+            <ImageView android:layout_gravity="center" android:id="@+id/iv_app3" android:layout_width="35dp" android:layout_height="35dp"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:id="@+id/ll_app4" android:background="@drawable/click_background" android:paddingLeft="@dimen/list_item_padding" android:paddingRight="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="@dimen/action_pick_activity_item_height">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/app_4" android:layout_weight="1"/>
+            <TextView android:textColor="#aaaaaa" android:ellipsize="end" android:gravity="center_vertical|right" android:id="@+id/tv_app4" android:paddingRight="16dp" android:layout_width="0dp" android:layout_height="match_parent" android:maxLines="1" android:layout_weight="3"/>
+            <ImageView android:layout_gravity="center" android:id="@+id/iv_app4" android:layout_width="35dp" android:layout_height="35dp"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:id="@+id/ll_app5" android:background="@drawable/click_background" android:paddingLeft="@dimen/list_item_padding" android:paddingRight="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="@dimen/action_pick_activity_item_height">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/app_5" android:layout_weight="1"/>
+            <TextView android:textColor="#aaaaaa" android:ellipsize="end" android:gravity="center_vertical|right" android:id="@+id/tv_app5" android:paddingRight="16dp" android:layout_width="0dp" android:layout_height="match_parent" android:maxLines="1" android:layout_weight="3"/>
+            <ImageView android:layout_gravity="center" android:id="@+id/iv_app5" android:layout_width="35dp" android:layout_height="35dp"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:id="@+id/ll_app6" android:background="@drawable/click_background" android:paddingLeft="@dimen/list_item_padding" android:paddingRight="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="@dimen/action_pick_activity_item_height">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/app_6" android:layout_weight="1"/>
+            <TextView android:textColor="#aaaaaa" android:ellipsize="end" android:gravity="center_vertical|right" android:id="@+id/tv_app6" android:paddingRight="16dp" android:layout_width="0dp" android:layout_height="match_parent" android:maxLines="1" android:layout_weight="3"/>
+            <ImageView android:layout_gravity="center" android:id="@+id/iv_app6" android:layout_width="35dp" android:layout_height="35dp"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:id="@+id/ll_app7" android:background="@drawable/click_background" android:paddingLeft="@dimen/list_item_padding" android:paddingRight="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="@dimen/action_pick_activity_item_height">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/app_7" android:layout_weight="1"/>
+            <TextView android:textColor="#aaaaaa" android:ellipsize="end" android:gravity="center_vertical|right" android:id="@+id/tv_app7" android:paddingRight="16dp" android:layout_width="0dp" android:layout_height="match_parent" android:maxLines="1" android:layout_weight="3"/>
+            <ImageView android:layout_gravity="center" android:id="@+id/iv_app7" android:layout_width="35dp" android:layout_height="35dp"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:id="@+id/ll_app8" android:background="@drawable/click_background" android:paddingLeft="@dimen/list_item_padding" android:paddingRight="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="@dimen/action_pick_activity_item_height">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/app_8" android:layout_weight="1"/>
+            <TextView android:textColor="#aaaaaa" android:ellipsize="end" android:gravity="center_vertical|right" android:id="@+id/tv_app8" android:paddingRight="16dp" android:layout_width="0dp" android:layout_height="match_parent" android:maxLines="1" android:layout_weight="3"/>
+            <ImageView android:layout_gravity="center" android:id="@+id/iv_app8" android:layout_width="35dp" android:layout_height="35dp"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+    </LinearLayout>
+</ScrollView>

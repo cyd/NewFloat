@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="other_setting" android:icon="@drawable/ic_goto" android:enabled="true"
+        android:shortcutShortLabel="@string/other_setting" android:shortcutLongLabel="@string/other_setting">
+        <intent android:targetPackage="com.cyd.smarttouchpro" android:action="android.intent.action.VIEW"
+            android:targetClass="com.cyd.smarttouchpro.activity.OtherSettingActivity"/>
+        <categories android:name="android.shortcut.conversation"/>
+    </shortcut>
+    <shortcut android:shortcutId="quick_setting" android:icon="@drawable/ic_qs_add" android:enabled="true"
+        android:shortcutShortLabel="@string/quick_setting_shortcut" android:shortcutLongLabel="@string/quick_setting">
+        <intent android:targetPackage="com.cyd.smarttouchpro" android:action="android.intent.action.VIEW"
+                android:targetClass="com.cyd.smarttouchpro.activity.QuickSettingActivity"/>
+        <categories android:name="android.shortcut.conversation"/>
+    </shortcut>
+    <shortcut android:shortcutId="app_panel" android:icon="@drawable/ic_noapp" android:enabled="true"
+        android:shortcutShortLabel="@string/app_panel_shortcut" android:shortcutLongLabel="@string/app_panel">
+        <intent android:targetPackage="com.cyd.smarttouchpro" android:action="android.intent.action.VIEW"
+            android:targetClass="com.cyd.smarttouchpro.activity.AppPanelActivity"/>
+        <categories android:name="android.shortcut.conversation"/>
+    </shortcut>
+    <shortcut android:shortcutId="float_ui" android:icon="@drawable/float_icon_transparent" android:enabled="true"
+        android:shortcutShortLabel="@string/float_ui" android:shortcutLongLabel="@string/float_ui">
+        <intent android:targetPackage="com.cyd.smarttouchpro" android:action="android.intent.action.VIEW"
+            android:targetClass="com.cyd.smarttouchpro.activity.UIPositionSettingActivity"/>
+        <categories android:name="android.shortcut.conversation"/>
+    </shortcut>
+</shortcuts>

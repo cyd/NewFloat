@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:textColor="#008080" android:gravity="center_vertical" android:paddingLeft="@dimen/list_item_padding" android:paddingRight="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="45dp" android:text="@string/shortcut_note"/>
+    <View android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="1px"/>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_shortcuts" android:scrollbars="vertical" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</LinearLayout>

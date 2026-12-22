@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#1197f0</color>
+    <color name="colorPrimaryDark">#1197f0</color>
+    <color name="colorAccent">#1197f0</color>
+    <color name="default_text_color">#8a000000</color>
+    <color name="divider_color">#dedede</color>
+    <color name="ui_setting_pressed">#ebebeb</color>
+    <color name="content_background">#ffffff</color>
+</resources>

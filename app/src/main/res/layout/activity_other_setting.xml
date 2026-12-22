@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:background="#e9e9e9" android:paddingLeft="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/time_setting"/>
+        <LinearLayout android:orientation="horizontal" android:paddingLeft="@dimen/list_item_padding" android:paddingRight="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="@dimen/setting_item_height">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/long_press_time"/>
+            <SeekBar android:layout_gravity="center_vertical" android:id="@+id/skbar_long_press_time" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:max="13" android:layout_weight="5"/>
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical|right" android:id="@+id/et_long_press_time" android:layout_width="wrap_content" android:layout_height="match_parent"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:orientation="horizontal" android:paddingLeft="@dimen/list_item_padding" android:paddingRight="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="@dimen/setting_item_height">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/temp_move_time"/>
+            <SeekBar android:layout_gravity="center_vertical" android:id="@+id/skbar_temp_move_time" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:max="4" android:layout_weight="5"/>
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical|right" android:id="@+id/et_temp_move_time" android:layout_width="wrap_content" android:layout_height="match_parent"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:orientation="horizontal" android:paddingLeft="@dimen/list_item_padding" android:paddingRight="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="@dimen/setting_item_height">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/temp_hide_time"/>
+            <SeekBar android:layout_gravity="center_vertical" android:id="@+id/skbar_temp_hide_time" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:max="9" android:layout_weight="5"/>
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical|right" android:id="@+id/et_temp_hide_time" android:layout_width="wrap_content" android:layout_height="match_parent"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:orientation="horizontal" android:background="@drawable/click_background" android:paddingLeft="@dimen/list_item_padding" android:paddingRight="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="@dimen/setting_item_height">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/idle_alpha_time"/>
+            <SeekBar android:layout_gravity="center_vertical" android:id="@+id/skbar_idle_alpha_time" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:max="9" android:layout_weight="5"/>
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical|right" android:id="@+id/et_idle_alpha_time" android:layout_width="wrap_content" android:layout_height="match_parent"/>
+        </LinearLayout>
+        <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:background="#e9e9e9" android:paddingLeft="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/panel_setting"/>
+        <LinearLayout android:id="@+id/ll_app_panel_setting" android:background="@drawable/click_background" android:paddingLeft="@dimen/list_item_padding" android:paddingRight="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="@dimen/setting_item_height">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/app_panel" android:layout_weight="1"/>
+            <ImageView android:layout_gravity="center_vertical" android:layout_width="8dp" android:layout_height="14dp" android:src="@drawable/ic_goto"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:id="@+id/ll_qs_panel_setting" android:background="@drawable/click_background" android:paddingLeft="@dimen/list_item_padding" android:paddingRight="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="@dimen/setting_item_height">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/quick_setting" android:layout_weight="1"/>
+            <ImageView android:layout_gravity="center_vertical" android:layout_width="8dp" android:layout_height="14dp" android:src="@drawable/ic_goto"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:id="@+id/ll_app_panel_gesture_again_setting" android:background="@drawable/click_background" android:paddingLeft="@dimen/list_item_padding" android:paddingRight="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="@dimen/setting_item_height">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/app_panel_trigger_gesture_again" android:layout_weight="1"/>
+            <ImageView android:layout_gravity="center_vertical" android:layout_width="8dp" android:layout_height="14dp" android:src="@drawable/ic_goto"/>
+        </LinearLayout>
+        <ImageView android:background="@color/divider_color" android:layout_width="match_parent" android:layout_height="@dimen/divider_height"/>
+        <LinearLayout android:id="@+id/ll_qs_panel_gesture_again_setting" android:background="@drawable/click_background" android:paddingLeft="@dimen/list_item_padding" android:paddingRight="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="@dimen/setting_item_height">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/qs_panel_trigger_gesture_again" android:layout_weight="1"/>
+            <ImageView android:layout_gravity="center_vertical" android:layout_width="8dp" android:layout_height="14dp" android:src="@drawable/ic_goto"/>
+        </LinearLayout>
+        <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:background="#e9e9e9" android:paddingLeft="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/notification_setting"/>
+        <LinearLayout android:id="@+id/ll_rm_notification" android:background="@drawable/click_background" android:paddingLeft="@dimen/list_item_padding" android:paddingRight="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="@dimen/setting_item_height">
+            <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/rm_notification" android:layout_weight="1"/>
+            <ImageView android:layout_gravity="center_vertical" android:layout_width="8dp" android:layout_height="14dp" android:src="@drawable/ic_goto"/>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
