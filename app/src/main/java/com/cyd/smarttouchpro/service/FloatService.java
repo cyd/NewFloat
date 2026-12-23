@@ -2,6 +2,7 @@ package com.cyd.smarttouchpro.service;
 
 import android.Manifest;
 import android.accessibilityservice.AccessibilityService;
+import android.app.KeyguardManager;
 import android.app.Notification;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
@@ -121,6 +122,8 @@ public class FloatService extends AccessibilityService implements
     private boolean longpressVibrate;
     private boolean holdEnabled;
     private boolean idleAlphaEnabled;
+    private boolean topLevelShow = true;
+    private boolean keyguardHidden;
     private boolean keepScreenOn;
     private boolean torchOn;
     private int alpha = 255;
@@ -189,9 +192,10 @@ public class FloatService extends AccessibilityService implements
         public void run() {
             if (tempHidden) {
                 tempHidden = false;
-                if (ball != null) {
-                    ball.setVisibility(View.VISIBLE);
+                if (topLevelShow && isKeyguardLocked()) {
+                    keyguardHidden = true;
                 }
+                applyBallVisibility();
             }
         }
     };
@@ -293,7 +297,6 @@ public class FloatService extends AccessibilityService implements
         updateScreenBounds();
 
         ballParams = new WindowManager.LayoutParams();
-        ballParams.type = WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY;
         ballParams.format = PixelFormat.TRANSLUCENT;
         ballParams.flags = baseFlags();
         ballParams.gravity = Gravity.TOP | Gravity.START;
@@ -307,16 +310,73 @@ public class FloatService extends AccessibilityService implements
         ball = new FloatBallView(this, this);
         ball.setImageDrawable(ResUtils.loadBallIcon(this, prefs));
         ball.setImageAlpha(alpha);
-        try {
-            wm.addView(ball, ballParams);
-            ballAttached = true;
-        } catch (Exception e) {
-            e.printStackTrace();
-            ballAttached = false;
-        }
+        addBallView();
+        keyguardHidden = topLevelShow && isKeyguardLocked();
         scheduleIdleAlpha();
         scheduleAntiBurn();
         updateVisibilityAfterOrientation();
+        applyBallVisibility();
+    }
+
+    private int overlayWindowType() {
+        return topLevelShow
+                ? WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY
+                : WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY;
+    }
+
+    private boolean addBallView() {
+        if (wm == null || ball == null || ballParams == null) {
+            return false;
+        }
+        ballParams.type = overlayWindowType();
+        try {
+            wm.addView(ball, ballParams);
+            ballAttached = true;
+            return true;
+        } catch (Exception e) {
+            // If the accessibility overlay type is rejected, fall back to the application overlay
+            // type when the overlay permission is available.
+            if (ballParams.type == WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY) {
+                ballParams.type = WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY;
+                try {
+                    wm.addView(ball, ballParams);
+                    ballAttached = true;
+                    return true;
+                } catch (Exception e2) {
+                    e2.printStackTrace();
+                }
+            } else {
+                e.printStackTrace();
+            }
+        }
+        ballAttached = false;
+        return false;
+    }
+
+    private boolean isKeyguardLocked() {
+        try {
+            KeyguardManager km = (KeyguardManager) getSystemService(KEYGUARD_SERVICE);
+            return km != null && km.isKeyguardLocked();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private void applyBallVisibility() {
+        if (ball == null) {
+            return;
+        }
+        boolean visible = hiddenReason == HIDDEN_NONE && !tempHidden && !keyguardHidden;
+        ball.setVisibility(visible ? View.VISIBLE : View.GONE);
+    }
+
+    private void onKeyguardDismissed() {
+        keyguardHidden = false;
+        updateVisibilityAfterOrientation();
+        if (hiddenReason == HIDDEN_NONE && !tempHidden) {
+            applyBallVisibility();
+            scheduleIdleAlpha();
+        }
     }
 
     @Override
@@ -454,6 +514,7 @@ public class FloatService extends AccessibilityService implements
         longpressVibrate = prefs.getBoolean(Prefs.KEY_LONGPRESS_VIBRATE, false);
         holdEnabled = prefs.getBoolean(Prefs.KEY_HOLD_FUNCTION, false);
         idleAlphaEnabled = prefs.getBoolean(Prefs.KEY_IDLE_ALPHA, false);
+        topLevelShow = prefs.getBoolean(Prefs.KEY_TOP_LEVEL_SHOW, true);
         alpha = prefs.getInt(Prefs.KEY_BUTTON_ALPHA, 255);
         idleAlpha = prefs.getInt(Prefs.KEY_BUTTON_ALPHA_IDLE, 128);
         vibrateLen = prefs.getInt(Prefs.KEY_VIBRATE_LENGTH, 30);
@@ -566,8 +627,20 @@ public class FloatService extends AccessibilityService implements
             if (keepScreenOn) {
                 setKeepScreenOn(false, true);
             }
+            if (topLevelShow && isKeyguardLocked()) {
+                keyguardHidden = true;
+                closePanels();
+                applyBallVisibility();
+            }
         } else if (Intent.ACTION_SCREEN_ON.equals(action)) {
             scheduleAntiBurn();
+            if (keyguardHidden && !isKeyguardLocked()) {
+                onKeyguardDismissed();
+            }
+        } else if (Intent.ACTION_USER_PRESENT.equals(action)) {
+            if (keyguardHidden) {
+                onKeyguardDismissed();
+            }
         } else if (Intent.ACTION_PACKAGE_ADDED.equals(action) || Intent.ACTION_PACKAGE_REMOVED.equals(action)) {
             loadLauncherPackages();
             if (appPanel != null) {
@@ -624,9 +697,28 @@ public class FloatService extends AccessibilityService implements
                     }
                 }
                 break;
+            case Prefs.KEY_TOP_LEVEL_SHOW:
+                topLevelShow = value;
+                applyWindowTypeChange();
+                break;
             default:
                 break;
         }
+    }
+
+    private void applyWindowTypeChange() {
+        if (wm == null || ball == null || ballParams == null) {
+            return;
+        }
+        closePanels();
+        removeBall();
+        if (!addBallView()) {
+            return;
+        }
+        keyguardHidden = topLevelShow && isKeyguardLocked();
+        updateVisibilityAfterOrientation();
+        applyBallVisibility();
+        scheduleIdleAlpha();
     }
 
     private void onSizeAlphaChanged(String key, int value) {
@@ -872,7 +964,7 @@ public class FloatService extends AccessibilityService implements
         if (ball == null) {
             return;
         }
-        if (tempHidden || hiddenReason == HIDDEN_STATUS_BAR || hiddenReason == HIDDEN_APP) {
+        if (tempHidden || keyguardHidden || hiddenReason == HIDDEN_STATUS_BAR || hiddenReason == HIDDEN_APP) {
             return;
         }
         if (landscape && autoHide) {
@@ -915,9 +1007,7 @@ public class FloatService extends AccessibilityService implements
             return;
         }
         hiddenReason = reason;
-        if (ball != null) {
-            ball.setVisibility(View.GONE);
-        }
+        applyBallVisibility();
         closePanels();
         if (canPostNotification()) {
             postHiddenNotification();
@@ -929,9 +1019,10 @@ public class FloatService extends AccessibilityService implements
 
     private void showBall() {
         hiddenReason = HIDDEN_NONE;
-        if (ball != null) {
-            ball.setVisibility(View.VISIBLE);
+        if (topLevelShow && isKeyguardLocked()) {
+            keyguardHidden = true;
         }
+        applyBallVisibility();
         if (notificationManager != null) {
             notificationManager.cancel(NOTIFICATION_ID);
         }
@@ -1321,8 +1412,8 @@ public class FloatService extends AccessibilityService implements
             return;
         }
         closePanels();
-        ball.setVisibility(View.GONE);
         tempHidden = true;
+        applyBallVisibility();
         handler.removeCallbacks(tempHideRunnable);
         handler.postDelayed(tempHideRunnable, Math.max(1, tempHideTime) * 1000L);
     }
@@ -1411,7 +1502,7 @@ public class FloatService extends AccessibilityService implements
     private WindowManager.LayoutParams createPanelParams() {
         int size = ResUtils.dp(this, PANEL_SIZE_DP);
         WindowManager.LayoutParams lp = new WindowManager.LayoutParams();
-        lp.type = WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY;
+        lp.type = overlayWindowType();
         lp.format = PixelFormat.TRANSLUCENT;
         lp.flags = baseFlags();
         lp.gravity = Gravity.TOP | Gravity.START;

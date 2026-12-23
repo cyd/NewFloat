@@ -220,7 +220,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
         refreshAccessibilitySwitch();
         refreshLabels();
         refreshRedPoints();
-        if (!firstRunPending && !Settings.canDrawOverlays(this)) {
+        if (!firstRunPending && needsOverlayPermission()) {
             showOverlayDialog();
         }
         // If the ball was hidden to the status bar, opening the app brings it back as well.
@@ -251,12 +251,20 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
                 .setPositiveButton(R.string.ok, (dialog, which) -> {
                     prefs.edit().putBoolean(Prefs.KEY_FIRST_RUN, false).apply();
                     firstRunPending = false;
-                    if (!Settings.canDrawOverlays(this)) {
+                    if (needsOverlayPermission()) {
                         showOverlayDialog();
                     }
                 })
                 .setCancelable(false)
                 .show();
+    }
+
+    /**
+     * Accessibility overlay windows (the default "top level" mode) do not need the
+     * "display over other apps" permission; it is only required when the user turns it off.
+     */
+    private boolean needsOverlayPermission() {
+        return !prefs.getBoolean(Prefs.KEY_TOP_LEVEL_SHOW, true) && !Settings.canDrawOverlays(this);
     }
 
     private void showOverlayDialog() {
@@ -307,9 +315,17 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
     }
 
     private void showAboutDialog() {
+        String version = "";
+        try {
+            String name = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+            if (name != null) {
+                version = name;
+            }
+        } catch (Exception ignored) {
+        }
         new AlertDialog.Builder(this)
                 .setTitle(R.string.about)
-                .setMessage(getString(R.string.about_content, getString(R.string.project_url)))
+                .setMessage(getString(R.string.about_content, version, getString(R.string.project_url)))
                 .setPositiveButton(R.string.ok, null)
                 .setNeutralButton(R.string.open_project, (dialog, which) -> {
                     try {

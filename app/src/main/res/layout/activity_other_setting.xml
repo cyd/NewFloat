@@ -50,5 +50,13 @@
             <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/rm_notification" android:layout_weight="1"/>
             <ImageView android:layout_gravity="center_vertical" android:layout_width="8dp" android:layout_height="14dp" android:src="@drawable/ic_goto"/>
         </LinearLayout>
+        <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:background="#e9e9e9" android:paddingLeft="@dimen/list_item_padding" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/other"/>
+        <LinearLayout android:id="@+id/ll_top_level_show" android:layout_width="match_parent" android:layout_height="@dimen/setting_item_height">
+            <LinearLayout android:orientation="horizontal" android:id="@+id/ll_tip_top_level_show" android:paddingLeft="@dimen/list_item_padding" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <TextView android:textColor="@color/default_text_color" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/top_level_show"/>
+                <ImageView android:layout_width="15dp" android:layout_height="match_parent" android:layout_marginLeft="5dp" android:src="@drawable/ic_tips"/>
+            </LinearLayout>
+            <Switch android:id="@+id/sw_top_level_show" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginRight="7dp"/>
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

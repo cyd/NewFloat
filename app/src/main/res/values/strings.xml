@@ -169,6 +169,9 @@
     <string name="tips">使用技巧</string>
     <string name="tips_content">1. 如果关闭悬停功能，那么可以采用在按钮上滑动，到指定位置停住不抬手的方式来移动按钮位置。\n\n2. 如果您想把按钮固定在一个位置使用，请到外观位置里打开临时移动。\n\n3. 面板弹出的手势可以复用，比如默认设置的下滑弹出快捷操作面板，那么在快捷操作面板弹出时，再次下滑默认可以下拉通知栏；默认设置的右滑弹出应用启动面板，在应用启动面板弹出时，再次右滑默认可以查看最近任务。</string>
     <string name="title">提示</string>
+    <string name="top_level_show">悬浮按钮最高层级显示</string>
+    <string name="top_level_show_note">开启后，悬浮按钮将以无障碍窗口层级显示，可以显示在系统设置等界面上方，且不依赖悬浮窗权限。\n\n某些系统在打开此开关后可能会有兼容问题；如果碰到异常，可以尝试关闭此开关（关闭后需要开启悬浮窗权限）。</string>
+    <string name="top_level_off_need_overlay">关闭最高层级显示后，悬浮按钮需要「显示在其他应用上层」权限才能显示。</string>
     <string name="use_des">为使新悬浮正常工作，您需要： \n\n#.开启悬浮窗及自启动权限。 \n#.电池管理或锁屏清理将新悬浮加入白名单，防止锁屏后进程被杀。 \n#.最近任务里给新悬浮加锁保护，防止被一键清理杀掉进程。 \n\n强烈建议您在安装完成后，点击软件里的「常见问题」仔细查看一下。</string>
     <string name="use_tips">设置说明</string>
     <string name="wifi_closing">正在关闭Wifi</string>
@@ -176,7 +179,7 @@
     <string name="need_notification_permission">请先开启新悬浮的通知权限，才能隐藏到状态栏</string>
     <string name="wifi_panel_opening">正在打开WLAN设置</string>
     <string name="bluetooth_panel_opening">正在打开蓝牙设置</string>
-    <string name="about_content">新悬浮 1.0.0\n\n无 Root、已开源的悬浮球工具，支持 Android 9 ~ Android 17。\n\n项目地址：%1$s\n\n欢迎提交 Issue 或参与贡献。</string>
+    <string name="about_content">新悬浮 %1$s\n\n无 Root、已开源的悬浮球工具，支持 Android 9 ~ Android 17。\n\n项目地址：%2$s\n\n欢迎提交 Issue 或参与贡献。</string>
     <string name="project_url">https://github.com/cyd/NewFloat</string>
     <string name="open_project">项目主页</string>
     <string name="seconds_value">%1$ds</string>

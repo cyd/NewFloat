@@ -2,14 +2,18 @@ package com.cyd.smarttouchpro.activity;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.Settings;
 import android.view.View;
 import android.widget.SeekBar;
+import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.app.NotificationManagerCompat;
 
 import com.cyd.smarttouchpro.Events;
@@ -31,13 +35,41 @@ public class OtherSettingActivity extends BaseActivity implements View.OnClickLi
         setContentView(R.layout.activity_other_setting);
         setupActionBar();
 
-        // Not applicable anymore: always uses the system home action, no screenshots, overlay is always
-        // TYPE_APPLICATION_OVERLAY (the old "top level" / "show on lockscreen" modes are not available).
         findViewById(R.id.ll_rm_notification).setOnClickListener(this);
         findViewById(R.id.ll_app_panel_setting).setOnClickListener(this);
         findViewById(R.id.ll_qs_panel_setting).setOnClickListener(this);
         findViewById(R.id.ll_app_panel_gesture_again_setting).setOnClickListener(this);
         findViewById(R.id.ll_qs_panel_gesture_again_setting).setOnClickListener(this);
+
+        Switch swTopLevel = findViewById(R.id.sw_top_level_show);
+        swTopLevel.setChecked(prefs.getBoolean(Prefs.KEY_TOP_LEVEL_SHOW, true));
+        swTopLevel.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            prefs.edit().putBoolean(Prefs.KEY_TOP_LEVEL_SHOW, isChecked).apply();
+            Intent intent = new Intent(Events.UI_SETTING_CHANGED);
+            intent.setPackage(getPackageName());
+            intent.putExtra("key_changed", Prefs.KEY_TOP_LEVEL_SHOW);
+            intent.putExtra("key_new_value", isChecked);
+            sendBroadcast(intent);
+            if (!isChecked && !Settings.canDrawOverlays(this)) {
+                new AlertDialog.Builder(this)
+                        .setTitle(R.string.title)
+                        .setMessage(R.string.top_level_off_need_overlay)
+                        .setPositiveButton(R.string.goto_setting, (dialog, which) -> {
+                            try {
+                                startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                                        Uri.parse("package:" + getPackageName())));
+                            } catch (Exception ignored) {
+                            }
+                        })
+                        .setNegativeButton(R.string.cancel, null)
+                        .show();
+            }
+        });
+        findViewById(R.id.ll_tip_top_level_show).setOnClickListener(v -> new AlertDialog.Builder(this)
+                .setTitle(R.string.title)
+                .setMessage(R.string.top_level_show_note)
+                .setPositiveButton(R.string.ok, null)
+                .show());
 
         SeekBar skLongPress = findViewById(R.id.skbar_long_press_time);
         etLongPress = findViewById(R.id.et_long_press_time);

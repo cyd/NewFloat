@@ -51,6 +51,7 @@ public final class Prefs {
     public static final String KEY_COVER_BY_INPUT = "isCoverByInput";
     public static final String KEY_IDLE_ALPHA = "isIdleAlphaEnabled";
     public static final String KEY_HOLD_FUNCTION = "isHoldFunctionEnabled";
+    public static final String KEY_TOP_LEVEL_SHOW = "isTopLevelShowEnabled";
     public static final String KEY_SHOW_IN_LOCKSCREEN = "isShowInLockScreenEnabled";
     public static final String KEY_CUSTOM_ICON_USED = "isCustomIconUsed";
     public static final String KEY_CUR_DEF_ICON = "cur_def_icon";
