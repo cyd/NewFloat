@@ -5,6 +5,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.TypedValue;
+import android.view.Display;
 import android.view.Gravity;
 import android.view.MenuItem;
 import android.view.View;
@@ -53,7 +54,48 @@ public abstract class BaseActivity extends AppCompatActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setupEdgeToEdge();
+        requestHighRefreshRate();
         buildChrome();
+    }
+
+    /**
+     * Asks the window to run in the highest supported refresh rate mode (e.g. 120Hz) so that
+     * scrolling the settings lists stays smooth. Some OEM skins otherwise keep ordinary apps at
+     * 60Hz even on high refresh rate displays.
+     */
+    private void requestHighRefreshRate() {
+        try {
+            Display display = Build.VERSION.SDK_INT >= 30 ? getDisplay()
+                    : getWindowManager().getDefaultDisplay();
+            if (display == null) {
+                return;
+            }
+            Display.Mode current = display.getMode();
+            Display.Mode[] modes = display.getSupportedModes();
+            if (modes == null || modes.length == 0) {
+                return;
+            }
+            int width = current != null ? current.getPhysicalWidth() : 0;
+            int height = current != null ? current.getPhysicalHeight() : 0;
+            float bestRate = current != null ? current.getRefreshRate() : 0f;
+            int bestId = current != null ? current.getModeId() : 0;
+            for (Display.Mode mode : modes) {
+                if (width > 0 && (mode.getPhysicalWidth() != width || mode.getPhysicalHeight() != height)) {
+                    continue;
+                }
+                if (mode.getRefreshRate() > bestRate + 0.1f) {
+                    bestRate = mode.getRefreshRate();
+                    bestId = mode.getModeId();
+                }
+            }
+            if (bestId != 0) {
+                WindowManager.LayoutParams lp = getWindow().getAttributes();
+                lp.preferredDisplayModeId = bestId;
+                lp.preferredRefreshRate = bestRate;
+                getWindow().setAttributes(lp);
+            }
+        } catch (Exception ignored) {
+        }
     }
 
     /** Whether the title bar shows an up/back arrow. The launcher screen hides it. */
