@@ -124,6 +124,7 @@ public class FloatService extends AccessibilityService implements
     private boolean idleAlphaEnabled;
     private boolean topLevelShow = true;
     private boolean keyguardHidden;
+    private boolean screenOffSeen;
     private boolean keepScreenOn;
     private boolean torchOn;
     private int alpha = 255;
@@ -192,9 +193,6 @@ public class FloatService extends AccessibilityService implements
         public void run() {
             if (tempHidden) {
                 tempHidden = false;
-                if (topLevelShow && isKeyguardLocked()) {
-                    keyguardHidden = true;
-                }
                 applyBallVisibility();
             }
         }
@@ -257,6 +255,26 @@ public class FloatService extends AccessibilityService implements
                 return;
             }
             onEvent(intent);
+        }
+    };
+
+    /** System broadcasts (screen on/off, user present) are delivered to exported receivers. */
+    private final BroadcastReceiver systemReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            if (intent == null || intent.getAction() == null) {
+                return;
+            }
+            onEvent(intent);
+        }
+    };
+
+    private final Runnable unlockCheckRunnable = new Runnable() {
+        @Override
+        public void run() {
+            if (!isKeyguardLocked()) {
+                onUserPresent(false);
+            }
         }
     };
 
@@ -370,13 +388,45 @@ public class FloatService extends AccessibilityService implements
         ball.setVisibility(visible ? View.VISIBLE : View.GONE);
     }
 
-    private void onKeyguardDismissed() {
+    /**
+     * Restores the ball after the keyguard is gone.
+     *
+     * @param force true when triggered by ACTION_USER_PRESENT: the broadcast means the keyguard is
+     *              being dismissed, but KeyguardManager.isKeyguardLocked() can still return true for
+     *              a short moment on some OEM builds, so do not gate on it.
+     */
+    private void onUserPresent(boolean force) {
+        if (!force && isKeyguardLocked()) {
+            return;
+        }
+        boolean restoreNeeded = force || keyguardHidden || screenOffSeen;
         keyguardHidden = false;
+        screenOffSeen = false;
+        if (handler != null) {
+            handler.removeCallbacks(unlockCheckRunnable);
+        }
         updateVisibilityAfterOrientation();
         if (hiddenReason == HIDDEN_NONE && !tempHidden) {
-            applyBallVisibility();
+            if (restoreNeeded) {
+                // The system may hide accessibility overlay windows while the keyguard is shown,
+                // and a plain setVisibility(VISIBLE) is not always enough to bring them back.
+                // Re-attaching the window guarantees the ball is visible again after unlocking.
+                reattachBall();
+            } else {
+                applyBallVisibility();
+            }
             scheduleIdleAlpha();
         }
+    }
+
+    private void reattachBall() {
+        if (wm == null || ball == null || ballParams == null) {
+            return;
+        }
+        removeBall();
+        ball.setVisibility(View.VISIBLE);
+        addBallView();
+        applyBallVisibility();
     }
 
     @Override
@@ -386,6 +436,10 @@ public class FloatService extends AccessibilityService implements
         }
         try {
             unregisterReceiver(receiver);
+        } catch (Exception ignored) {
+        }
+        try {
+            unregisterReceiver(systemReceiver);
         } catch (Exception ignored) {
         }
         if (displayManager != null) {
@@ -460,10 +514,13 @@ public class FloatService extends AccessibilityService implements
         filter.addAction(Events.TIME_SETTING_UPDATE);
         filter.addAction(Events.HOLD_CHANGED);
         filter.addAction(Events.LAUNCH_RECENT_APPS);
-        filter.addAction(Intent.ACTION_SCREEN_OFF);
-        filter.addAction(Intent.ACTION_SCREEN_ON);
-        filter.addAction(Intent.ACTION_USER_PRESENT);
         registerAppReceiver(filter);
+
+        IntentFilter systemFilter = new IntentFilter();
+        systemFilter.addAction(Intent.ACTION_SCREEN_OFF);
+        systemFilter.addAction(Intent.ACTION_SCREEN_ON);
+        systemFilter.addAction(Intent.ACTION_USER_PRESENT);
+        ContextCompat.registerReceiver(this, systemReceiver, systemFilter, ContextCompat.RECEIVER_EXPORTED);
 
         IntentFilter pkgFilter = new IntentFilter();
         pkgFilter.addAction(Intent.ACTION_PACKAGE_ADDED);
@@ -623,6 +680,7 @@ public class FloatService extends AccessibilityService implements
         } else if (Events.LAUNCH_RECENT_APPS.equals(action)) {
             performGlobalAction(GLOBAL_ACTION_RECENTS);
         } else if (Intent.ACTION_SCREEN_OFF.equals(action)) {
+            screenOffSeen = true;
             handler.removeCallbacks(antiBurnRunnable);
             if (keepScreenOn) {
                 setKeepScreenOn(false, true);
@@ -634,13 +692,13 @@ public class FloatService extends AccessibilityService implements
             }
         } else if (Intent.ACTION_SCREEN_ON.equals(action)) {
             scheduleAntiBurn();
-            if (keyguardHidden && !isKeyguardLocked()) {
-                onKeyguardDismissed();
+            handler.removeCallbacks(unlockCheckRunnable);
+            if (keyguardHidden || screenOffSeen) {
+                handler.postDelayed(unlockCheckRunnable, 500L);
+                handler.postDelayed(unlockCheckRunnable, 1500L);
             }
         } else if (Intent.ACTION_USER_PRESENT.equals(action)) {
-            if (keyguardHidden) {
-                onKeyguardDismissed();
-            }
+            onUserPresent(true);
         } else if (Intent.ACTION_PACKAGE_ADDED.equals(action) || Intent.ACTION_PACKAGE_REMOVED.equals(action)) {
             loadLauncherPackages();
             if (appPanel != null) {
@@ -1019,9 +1077,6 @@ public class FloatService extends AccessibilityService implements
 
     private void showBall() {
         hiddenReason = HIDDEN_NONE;
-        if (topLevelShow && isKeyguardLocked()) {
-            keyguardHidden = true;
-        }
         applyBallVisibility();
         if (notificationManager != null) {
             notificationManager.cancel(NOTIFICATION_ID);
@@ -1067,6 +1122,13 @@ public class FloatService extends AccessibilityService implements
     public void onAccessibilityEvent(AccessibilityEvent event) {
         if (event == null || event.getEventType() != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
             return;
+        }
+        // Safety net for devices where ACTION_USER_PRESENT is delayed or missing: restore the
+        // ball as soon as a window change happens while the keyguard is no longer locked.
+        if (keyguardHidden || screenOffSeen) {
+            if (!isKeyguardLocked()) {
+                onUserPresent(false);
+            }
         }
         // Safety net: some camera apps rotate the display without a configuration change callback
         // reaching the service in time. Every window change re-checks the real display state.
