@@ -1,11 +1,63 @@
-# 新悬浮（NewFloat）
+<p align="center">
+  <img src="docs/images/icon.png" width="112" alt="新悬浮图标">
+</p>
 
-一个无 Root、开源的 Android 悬浮球工具，支持 Android 9 ~ Android 17。
+<h1 align="center">新悬浮（NewFloat）</h1>
 
-- 项目地址：<https://github.com/cyd/NewFloat>
+<p align="center">一个无 Root、开源的 Android 悬浮球工具，支持 Android 9 ~ Android 17</p>
+
+<p align="center">
+  <a href="https://github.com/cyd/NewFloat/actions/workflows/android.yml"><img src="https://github.com/cyd/NewFloat/actions/workflows/android.yml/badge.svg" alt="Android CI"></a>
+  <a href="https://github.com/cyd/NewFloat/releases/latest"><img src="https://img.shields.io/github/v/release/cyd/NewFloat?color=1197f0" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/Android-9%20~%2017-3DDC84?logo=android&logoColor=white" alt="Android 9 ~ 17">
+  <img src="https://img.shields.io/badge/Root-不需要-success" alt="No Root">
+  <img src="https://img.shields.io/badge/广告%2F统计-无-1197f0" alt="No Ads">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-1197f0" alt="License: GPL-3.0"></a>
+</p>
+
+<p align="center">
+  <a href="#界面预览">界面预览</a> ·
+  <a href="#为什么选择新悬浮">为什么选择新悬浮</a> ·
+  <a href="#快速开始">快速开始</a> ·
+  <a href="#与简悬浮-pro-的对比">与简悬浮 Pro 对比</a> ·
+  <a href="#兼容性">兼容性</a> ·
+  <a href="#构建">构建</a>
+</p>
+
+---
+
+新悬浮是一款轻量的 Android 悬浮球工具：参考「简悬浮 Pro v2.7.6」的功能与交互重新实现，**完全不需要 Root**，移除了截屏与授权付费相关内容，并把源码完整开源。
+
 - 包名：`com.cyd.smarttouchpro`
 - minSdk 28（Android 9），targetSdk / compileSdk 37（Android 17）
-- 纯 Java，仅依赖 AndroidX AppCompat / RecyclerView / ViewPager；无广告、无统计 SDK、无付费或授权验证
+- 纯 Java，仅依赖 AndroidX AppCompat / RecyclerView / ViewPager
+- 无广告、无统计 SDK、无付费或授权验证
+
+## 界面预览
+
+<p align="center">
+  <img src="docs/images/main.jpg" width="320" alt="新悬浮主界面">
+</p>
+
+## 为什么选择新悬浮
+
+- **零 Root**：锁屏改用系统无障碍锁屏（支持指纹），媒体键改用 `AudioManager.dispatchMediaKeyEvent`，不再执行任何 Root 命令。
+- **干净开源**：无广告、无统计、不读取窗口内容，代码公开可审计。
+- **轻量省电**：纯事件驱动，无常驻轮询、后台线程或唤醒锁，空闲时 CPU 占用接近 0。
+- **功能完整**：完整手势（单击、双击、长按、四向滑动、悬停）、快捷操作面板、应用启动面板、隐藏到状态栏、防烧屏、闲时透明、应用中隐藏、自定义图标等。
+- **持续适配新系统**：适配 Android 15+ 强制边到边、Android 16 通知文案与 120Hz 高刷新率屏幕，支持 Android 9 ~ 17。
+
+## 快速开始
+
+1. 到 [Releases](https://github.com/cyd/NewFloat/releases) 下载最新 APK 并安装。
+   - Android 13+ 侧载安装后，如提示「受限的设置」，请先到 系统设置 → 应用 → 新悬浮 → 右上角菜单 → **允许受限设置**。
+2. 打开新悬浮，开启「悬浮功能」（无障碍服务）。
+3. 按需授权：
+   - 通知权限（Android 13+）：用于「隐藏到状态栏」后的恢复通知；
+   - 其它设置 → 去除「正在应用上层显示」通知：开启通知使用权后自动隐藏系统提示。
+4. 在「外观位置」「其它设置」里配置手势、面板、图标等。
+
+> 默认开启「悬浮按钮最高层级显示」，使用无障碍窗口层级，可以显示在系统设置等界面上方，且不依赖悬浮窗权限；锁屏时自动隐藏，解锁后恢复。
 
 ## 与简悬浮 Pro 的对比
 
@@ -42,6 +94,7 @@
 - **最高层级显示**：默认使用无障碍窗口层级，可在系统设置上方显示，锁屏时自动隐藏、解锁后恢复；关闭该选项时退回普通应用悬浮窗并需要悬浮窗权限。
 - **横竖屏位置修复**：方向与窗口尺寸统一取系统真实值，横竖屏位置分别保存并按屏幕边界裁剪，在配置变化、显示变化与窗口切换时重新校正，解决相机横屏后悬浮球回不到原位的问题。
 - **通知去除**：适配 Android 16 的系统通知文案，同时使用 cancel + snooze 两条路径。
+- **高刷新率**：设置页会向系统请求当前分辨率下的最高刷新率，避免在 120Hz 屏幕上被限制为 60Hz。
 - **权限最小化**：无障碍服务只监听窗口状态变化，不读取窗口内容，也不申请读取内容能力。
 
 ## 兼容性
@@ -50,7 +103,28 @@
 - Android 10+ 普通应用无法静默开关 WLAN，Android 13+ 无法静默开关蓝牙，对应快捷按钮会打开系统设置页。
 - Android 13+ 侧载安装后，需先在系统应用信息中「允许受限设置」，才能开启无障碍服务和通知使用权。
 - 通知权限（Android 13+）用于「隐藏到状态栏」后的恢复通知。
+- 部分系统（如 ColorOS 16 / realme UI 7）重启后会停用第三方无障碍服务，可在耗电管理中允许自启动/完全后台行为，或在开发者选项中开启「禁用系统优化」。
 - 已在 Android 16（realme UI 7）设备上验证主要功能，其余系统版本尚未逐一实机验证。
+
+## 项目结构
+
+```
+app/src/main/java/com/cyd/smarttouchpro/
+  App.java                  Application，创建通知渠道
+  Prefs.java                SharedPreferences 键
+  Actions.java              动作 id 与可选动作列表
+  ActionLabels.java         动作 → 文案/图标
+  QuickActions.java         非 Root 快捷操作实现
+  ResUtils.java             图标、应用、快捷方式、品牌等工具
+  Events.java               设置页 ↔ 服务的广播 action
+  service/FloatService.java 无障碍服务：悬浮球、两个面板、方向与位置管理
+  service/NotificationListener.java  去除「正在应用上层显示」通知
+  view/FloatBallView.java   悬浮球手势
+  view/QuickPanelView.java  快捷操作面板
+  view/AppPanelView.java    应用启动面板
+  activity/...              各设置页与选择页
+  adapter/...               列表适配器
+```
 
 ## 构建
 
@@ -82,3 +156,11 @@ gradlew.bat assembleDebug
 | `KEY_PASSWORD` | 密钥密码 |
 
 `.gitignore` 已忽略 keystore、`local.properties`、构建产物等文件。
+
+## 开源协议
+
+本项目采用 [GNU General Public License v3.0](LICENSE)（GPL-3.0）开源。你可以自由使用、修改和分发本软件；如果分发修改后的版本，需要同样以 GPL-3.0 开源并提供对应源码。
+
+## 参与贡献
+
+欢迎提交 Issue 反馈问题或提出建议，也欢迎 Fork 后提交 Pull Request。提交代码前请先运行 `./gradlew lintDebug` 确认没有新增告警。
