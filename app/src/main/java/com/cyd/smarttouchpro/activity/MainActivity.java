@@ -20,6 +20,7 @@ import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AlertDialog;
 
 import com.cyd.smarttouchpro.ActionLabels;
@@ -76,6 +77,15 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         prefs = Prefs.get(this);
+        // Android 12+ moves the task to the background when Back is pressed on a root launcher
+        // activity instead of finishing it, which leaves the app card in Recents. Finish and remove
+        // the task explicitly so pressing Back on the main screen behaves like the original app.
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                finishAndRemoveTask();
+            }
+        });
         setContentView(R.layout.activity_main);
         initViews();
         refreshLabels();
